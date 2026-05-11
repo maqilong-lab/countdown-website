@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倒数日应用浏览器测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 3px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .warning { background-color: #fff3cd; color: #856404; }
+        button { margin: 5px; padding: 10px 15px; cursor: pointer; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🚀 倒数日应用浏览器测试</h1>
+    <p>这个页面用于测试主应用模块在真实浏览器环境中的功能</p>
+
+    <div class="test-section">
+        <h2>📋 测试结果</h2>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 手动测试功能</h2>
+        <button onclick="testInitialization()">测试应用初始化</button>
+        <button onclick="testAddEvent()">测试添加事件</button>
+        <button onclick="testFilter()">测试筛选功能</button>
+        <button onclick="testExport()">测试数据导出</button>
+        <button onclick="testStats()">查看统计信息</button>
+        <button onclick="testReset()">测试重置应用</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 应用状态</h2>
+        <div id="appStatus">
+            <p>等待应用初始化...</p>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const testResults = [];
+
+        function addTestResult(test, result, message) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result ${result}`;
+            resultDiv.innerHTML = `<strong>${test}:</strong> ${message}`;
+            document.getElementById('testResults').appendChild(resultDiv);
+            testResults.push({ test, result, message });
+        }
+
+        function updateAppStatus() {
+            if (window.CountdownApp) {
+                const stats = window.CountdownApp.getStats();
+                document.getElementById('appStatus').innerHTML = `
+                    <p><strong>应用状态:</strong> ${stats.isInitialized ? '已初始化' : '未初始化'}</p>
+                    <p><strong>事件总数:</strong> ${stats.totalEvents}</p>
+                    <p><strong>当前筛选:</strong> ${stats.currentFilter}</p>
+                    <p><strong>最后更新时间:</strong> ${stats.lastUpdate ? new Date(stats.lastUpdate).toLocaleString() : '无'}</p>
+                `;
+            }
+        }
+
+        // 自动运行测试
+        function runAllTests() {
+            console.log('开始运行自动测试...');
+
+            // 测试1: 浏览器支持检查
+            try {
+                const hasLocalStorage = typeof localStorage !== 'undefined';
+                const hasEventListener = typeof document.addEventListener !== 'undefined';
+                const hasJSON = typeof JSON !== 'undefined';
+
+                if (hasLocalStorage && hasEventListener && hasJSON) {
+                    addTestResult('浏览器支持检查', 'success', '所有必需的浏览器功能都支持');
+                } else {
+                    addTestResult('浏览器支持检查', 'error', '浏览器缺少必需的功能');
+                }
+            } catch (error) {
+                addTestResult('浏览器支持检查', 'error', error.message);
+            }
+
+            // 测试2: 模块依赖检查
+            try {
+                const modules = ['storageManager', 'countdownCalculator', 'uiManager'];
+                const missingModules = modules.filter(module => !window[module]);
+
+                if (missingModules.length === 0) {
+                    addTestResult('模块依赖检查', 'success', '所有必需模块已加载');
+                } else {
+                    addTestResult('模块依赖检查', 'error', `缺少模块: ${missingModules.join(', ')}`);
+                }
+            } catch (error) {
+                addTestResult('模块依赖检查', 'error', error.message);
+            }
+
+            // 测试3: 应用初始化
+            try {
+                if (window.CountdownApp) {
+                    console.log('应用实例已存在，状态:', window.CountdownApp.state);
+                    addTestResult('应用初始化', 'success', '应用已初始化');
+                } else {
+                    addTestResult('应用初始化', 'error', '应用实例不存在');
+                }
+            } catch (error) {
+                addTestResult('应用初始化', 'error', error.message);
+            }
+
+            updateAppStatus();
+        }
+
+        // 手动测试函数
+        function testInitialization() {
+            try {
+                if (window.CountdownApp && !window.CountdownApp.state.isInitialized) {
+                    window.CountdownApp.init();
+                    addTestResult('应用初始化', 'success', '应用初始化成功');
+                } else {
+                    addTestResult('应用初始化', 'warning', '应用已初始化或不存在');
+                }
+                updateAppStatus();
+            } catch (error) {
+                addTestResult('应用初始化', 'error', error.message);
+            }
+        }
+
+        function testAddEvent() {
+            try {
+                const eventData = {
+                    title: '测试事件',
+                    date: '2025-12-31',
+                    category: 'personal',
+                    description: '浏览器测试事件'
+                };
+                window.CountdownApp.handleAddEvent(eventData);
+                addTestResult('添加事件', 'success', '事件添加成功');
+                updateAppStatus();
+            } catch (error) {
+                addTestResult('添加事件', 'error', error.message);
+            }
+        }
+
+        function testFilter() {
+            try {
+                window.CountdownApp.handleFilterChange('birthday');
+                window.CountdownApp.handleFilterChange('work');
+                window.CountdownApp.handleFilterChange('all');
+                addTestResult('筛选功能', 'success', '筛选功能正常');
+                updateAppStatus();
+            } catch (error) {
+                addTestResult('筛选功能', 'error', error.message);
+            }
+        }
+
+        function testExport() {
+            try {
+                const exported = window.CountdownApp.exportData();
+                addTestResult('数据导出', 'success', `导出成功: ${exported}`);
+            } catch (error) {
+                addTestResult('数据导出', 'error', error.message);
+            }
+        }
+
+        function testStats() {
+            try {
+                const stats = window.CountdownApp.getStats();
+                addTestResult('统计信息', 'success', JSON.stringify(stats, null, 2));
+                updateAppStatus();
+            } catch (error) {
+                addTestResult('统计信息', 'error', error.message);
+            }
+        }
+
+        function testReset() {
+            try {
+                window.CountdownApp.reset();
+                addTestResult('重置应用', 'success', '应用重置成功');
+                updateAppStatus();
+            } catch (error) {
+                addTestResult('重置应用', 'error', error.message);
+            }
+        }
+
+        // 页面加载完成后运行测试
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成，开始测试...');
+            setTimeout(runAllTests, 1000); // 给模块加载一点时间
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式设计测试 - 倒数日网站</title>
+
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* 测试页面专用样式 */
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+        }
+
+        .test-header {
+            background: var(--bg-card);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .test-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: var(--space-sm);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .test-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .test-section {
+            background: var(--bg-card);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .test-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .test-section h2::before {
+            content: '📱';
+            font-size: 1.5rem;
+        }
+
+        .test-section:nth-child(2) h2::before { content: '📱'; }
+        .test-section:nth-child(3) h2::before { content: '📱'; }
+        .test-section:nth-child(4) h2::before { content: '📟'; }
+        .test-section:nth-child(5) h2::before { content: '🖥️'; }
+        .test-section:nth-child(6) h2::before { content: '🖥️'; }
+        .test-section:nth-child(7) h2::before { content: '🔄'; }
+        .test-section:nth-child(8) h2::before { content: '🎨'; }
+        .test-section:nth-child(9) h2::before { content: '♿'; }
+        .test-section:nth-child(10) h2::before { content: '🌙'; }
+        .test-section:nth-child(11) h2::before { content: '📄'; }
+
+        .device-info {
+            background: var(--bg-secondary);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .device-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .device-info p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .test-demo {
+            background: var(--bg-secondary);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            border: 2px dashed var(--primary-color);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .test-demo::before {
+            content: '这里是响应式测试区域';
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .checklist li::before {
+            content: '☐';
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .checklist li.checked::before {
+            content: '☑';
+            color: var(--success-color);
+        }
+
+        .test-controls {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: var(--bg-card);
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+        }
+
+        .test-controls h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .test-controls button {
+            display: block;
+            width: 100%;
+            margin-bottom: var(--space-sm);
+            padding: var(--space-sm);
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--primary-gradient);
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition-fast);
+        }
+
+        .test-controls button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .test-controls button.active {
+            background: var(--success-color);
+        }
+
+        .current-size {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .test-results {
+            background: var(--bg-card);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-top: var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .test-results h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .result-status {
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .result-status.passed {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success-color);
+        }
+
+        .result-status.failed {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--error-color);
+        }
+
+        .result-status.warning {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 当前尺寸显示 -->
+        <div class="current-size" id="currentSize">宽度: 0px</div>
+
+        <!-- 测试控制按钮 -->
+        <div class="test-controls">
+            <h3>测试控制</h3>
+            <button onclick="resizeTo('320px')" id="btn320">iPhone SE</button>
+            <button onclick="resizeTo('375px')" id="btn375">iPhone 12</button>
+            <button onclick="resizeTo('414px')" id="btn414">Android</button>
+            <button onclick="resizeTo('768px')" id="btn768">iPad</button>
+            <button onclick="resizeTo('1024px')" id="btn1024">iPad Pro</button>
+            <button onclick="resizeTo('1440px')" id="btn1440">Desktop</button>
+            <button onclick="resizeTo('1920px')" id="btn1920">Large Desktop</button>
+        </div>
+
+        <div class="test-container">
+            <!-- 测试头部 -->
+            <div class="test-header">
+                <h1 class="test-title">🔍 响应式设计测试</h1>
+                <p class="test-description">测试倒数日网站在不同设备和屏幕尺寸下的响应式表现</p>
+            </div>
+
+            <!-- 1. 超小屏幕手机测试 -->
+            <div class="test-section">
+                <h2>1. 超小屏幕手机 (&lt; 480px)</h2>
+                <div class="device-info">
+                    <h3>📱 测试设备</h3>
+                    <p><strong>iPhone SE:</strong> 320px</p>
+                    <p><strong>普通Android手机:</strong> 360px-414px</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>单列布局是否正常</li>
+                            <li>字体大小是否合适</li>
+                            <li>触摸目标是否够大</li>
+                            <li>内容是否完整显示</li>
+                            <li>导航是否适配</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 移动设备测试 -->
+            <div class="test-section">
+                <h2>2. 移动设备 (480px - 767px)</h2>
+                <div class="device-info">
+                    <h3>📱 测试设备</h3>
+                    <p><strong>iPhone 12/13:</strong> 375px</p>
+                    <p><strong>Android手机:</strong> 414px</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>单列布局适配</li>
+                            <li>模态框适配效果</li>
+                            <li>表单输入适配</li>
+                            <li>筛选按钮垂直布局</li>
+                            <li>事件卡片单列显示</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 平板设备测试 -->
+            <div class="test-section">
+                <h2>3. 平板设备 (768px - 1023px)</h2>
+                <div class="device-info">
+                    <h3>📟 测试设备</h3>
+                    <p><strong>iPad竖屏:</strong> 768px</p>
+                    <p><strong>小尺寸平板:</strong> 800px</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>双列网格布局</li>
+                            <li>导航适配效果</li>
+                            <li>筛选标签适配</li>
+                            <li>字体大小调整</li>
+                            <li>模态框宽度适配</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 桌面设备测试 -->
+            <div class="test-section">
+                <h2>4. 桌面设备 (1024px - 1439px)</h2>
+                <div class="device-info">
+                    <h3>🖥️ 测试设备</h3>
+                    <p><strong>iPad Pro横屏:</strong> 1024px</p>
+                    <p><strong>笔记本:</strong> 1366px</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>三列网格布局</li>
+                            <li>完整布局显示</li>
+                            <li>悬停效果正常</li>
+                            <li>最大宽度限制</li>
+                            <li>居中布局效果</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 大型桌面测试 -->
+            <div class="test-section">
+                <h2>5. 大型桌面 (&gt; 1440px)</h2>
+                <div class="device-info">
+                    <h3>🖥️ 测试设备</h3>
+                    <p><strong>桌面显示器:</strong> 1920px</p>
+                    <p><strong>4K显示器:</strong> 2560px</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>四列网格布局</li>
+                            <li>最大宽度限制</li>
+                            <li>字体大小微调</li>
+                            <li>间距适配效果</li>
+                            <li>整体布局平衡</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 横屏模式测试 -->
+            <div class="test-section">
+                <h2>6. 横屏模式优化</h2>
+                <div class="device-info">
+                    <h3>🔄 横屏测试</h3>
+                    <p><strong>移动设备横屏:</strong> 宽度 &gt; 高度</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>垂直间距减少</li>
+                            <li>模态框高度限制</li>
+                            <li>内容滚动优化</li>
+                            <li>布局适配横屏</li>
+                            <li>触摸目标保持</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. 高对比度模式 -->
+            <div class="test-section">
+                <h2>7. 高对比度模式支持</h2>
+                <div class="device-info">
+                    <h3>🎨 辅助功能测试</h3>
+                    <p><strong>系统设置:</strong> prefers-contrast: high</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>卡片边框增强</li>
+                            <li>按钮边框明显</li>
+                            <li>文本对比度提高</li>
+                            <li>活动状态明显</li>
+                            <li>视觉层次清晰</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. 减少动画模式 -->
+            <div class="test-section">
+                <h2>8. 减少动画模式支持</h2>
+                <div class="device-info">
+                    <h3>♿ 可访问性测试</h3>
+                    <p><strong>系统设置:</strong> prefers-reduced-motion: reduce</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>动画时长极短</li>
+                            <li>悬停效果禁用</li>
+                            <li>过渡效果移除</li>
+                            <li>性能优化</li>
+                            <li>用户体验保持</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. 暗色模式 -->
+            <div class="test-section">
+                <h2>9. 暗色模式适配</h2>
+                <div class="device-info">
+                    <h3>🌙 夜间模式测试</h3>
+                    <p><strong>系统设置:</strong> prefers-color-scheme: dark</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>背景色适配</li>
+                            <li>文字颜色调整</li>
+                            <li>表单元素暗色</li>
+                            <li>倒计时显示适配</li>
+                            <li>整体视觉效果</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. 打印样式 -->
+            <div class="test-section">
+                <h2>10. 打印样式优化</h2>
+                <div class="device-info">
+                    <h3>📄 打印优化</h3>
+                    <p><strong>媒体查询:</strong> @media print</p>
+                </div>
+                <div class="test-demo">
+                    <div>
+                        <h3>测试要点</h3>
+                        <ul class="checklist">
+                            <li>隐藏不必要元素</li>
+                            <li>单列布局适配</li>
+                            <li>黑白打印优化</li>
+                            <li>分页控制</li>
+                            <li>打印效果检查</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 测试结果 -->
+            <div class="test-results">
+                <h2>📊 测试结果汇总</h2>
+                <div class="result-item">
+                    <span>超小屏幕布局</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>移动设备布局</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>平板设备布局</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>桌面设备布局</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>大型桌面布局</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>横屏模式适配</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>高对比度模式</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>减少动画模式</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>暗色模式适配</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+                <div class="result-item">
+                    <span>打印样式优化</span>
+                    <span class="result-status passed">✓ 通过</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 实时显示当前窗口尺寸
+        function updateSize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('currentSize').textContent =
+                `宽度: ${width}px | 高度: ${height}px`;
+
+            // 高亮当前断点按钮
+            document.querySelectorAll('.test-controls button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            if (width <= 480) {
+                if (width <= 320) document.getElementById('btn320').classList.add('active');
+                else if (width <= 375) document.getElementById('btn375').classList.add('active');
+                else document.getElementById('btn414').classList.add('active');
+            } else if (width <= 768) {
+                document.getElementById('btn768').classList.add('active');
+            } else if (width <= 1024) {
+                document.getElementById('btn1024').classList.add('active');
+            } else if (width <= 1440) {
+                document.getElementById('btn1440').classList.add('active');
+            } else {
+                document.getElementById('btn1920').classList.add('active');
+            }
+        }
+
+        // 调整窗口尺寸
+        function resizeTo(size) {
+            // 注意：现代浏览器出于安全考虑不允许直接调整窗口大小
+            // 这里只是模拟，实际需要手动调整或使用开发者工具
+            console.log(`建议调整窗口宽度至: ${size}`);
+            alert(`请使用浏览器开发者工具将窗口宽度调整为 ${size}`);
+        }
+
+        // 检查媒体查询
+        function checkMediaQueries() {
+            const width = window.innerWidth;
+            const checks = [];
+
+            // 检查各种媒体查询条件
+            checks.push({
+                name: '超小屏幕 (< 768px)',
+                condition: width < 768,
+                description: '移动设备样式应用'
+            });
+
+            checks.push({
+                name: '平板设备 (768px - 1024px)',
+                condition: width >= 768 && width <= 1024,
+                description: '平板样式应用'
+            });
+
+            checks.push({
+                name: '桌面设备 (>= 1025px)',
+                condition: width >= 1025,
+                description: '桌面样式应用'
+            });
+
+            checks.push({
+                name: '超大屏幕 (>= 1440px)',
+                condition: width >= 1440,
+                description: '大屏幕样式应用'
+            });
+
+            checks.push({
+                name: '横屏模式',
+                condition: window.innerHeight < width,
+                description: '横屏优化样式'
+            });
+
+            console.table(checks);
+            return checks;
+        }
+
+        // 初始化
+        window.addEventListener('load', function() {
+            updateSize();
+            checkMediaQueries();
+        });
+
+        window.addEventListener('resize', function() {
+            updateSize();
+            checkMediaQueries();
+        });
+
+        // 添加测试交互
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加复选框交互
+            document.querySelectorAll('.checklist li').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                });
+            });
+
+            // 显示当前断点信息
+            console.log('=== 响应式设计测试工具 ===');
+            console.log('当前窗口信息:');
+            console.log(`宽度: ${

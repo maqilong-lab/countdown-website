@@ -1,0 +1,327 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# 顶级 EditorConfig 文件
+# 表示这是顶级配置文件，子目录不再应用其他 .editorconfig 文件
+root = true
+
+# 通用设置 - 应用于所有文件
+[*]
+# 字符编码
+charset = utf-8
+
+# 缩进风格：space（空格）或 tab（制表符）
+indent_style = space
+
+# 缩进大小
+indent_size = 2
+
+# 换行符风格：lf、cr 或 crlf
+end_of_line = lf
+
+# 是否在文件末尾插入空行
+trim_trailing_whitespace = true
+
+# 文件末尾是否插入新行
+insert_final_newline = true
+
+# 制表符宽度
+tab_width = 2
+
+# HTML 文件特定设置
+[*.html]
+# HTML 文件使用 2 个空格缩进
+indent_size = 2
+
+# CSS 文件特定设置
+[*.css]
+# CSS 文件使用 2 个空格缩进
+indent_size = 2
+
+# JavaScript 文件特定设置
+[*.js]
+# JavaScript 文件使用 2 个空格缩进
+indent_size = 2
+
+# TypeScript 文件特定设置
+[*.ts]
+# TypeScript 文件使用 2 个空格缩进
+indent_size = 2
+
+# JSON 文件特定设置
+[*.json]
+# JSON 文件使用 2 个空格缩进，严格格式化
+indent_size = 2
+
+# Markdown 文件特定设置
+[*.md]
+# Markdown 文件允许长行，不强制换行
+max_line_length = off
+trim_trailing_whitespace = false
+
+# YAML 文件特定设置
+[*.yml]
+[*.yaml]
+# YAML 文件使用 2 个空格缩进
+indent_size = 2
+
+# XML 文件特定设置
+[*.xml]
+# XML 文件使用 2 个空格缩进
+indent_size = 2
+
+# Python 文件特定设置
+[*.py]
+# Python 文件使用 4 个空格缩进（遵循 PEP 8）
+indent_size = 4
+
+# Java 文件特定设置
+[*.java]
+# Java 文件使用 4 个空格缩进
+indent_size = 4
+
+# C# 文件特定设置
+[*.cs]
+# C# 文件使用 4 个空格缩进
+indent_size = 4
+
+# Go 文件特定设置
+[*.go]
+# Go 文件使用制表符缩进（遵循 Go 标准）
+indent_style = tab
+
+# Shell 脚本特定设置
+[*.sh]
+# Shell 脚本使用 2 个空格缩进
+indent_size = 2
+
+# Makefile 特定设置
+[Makefile]
+# Makefile 必须使用制表符缩进
+indent_style = tab
+
+# 特定目录设置
+[src/**.js]
+# src 目录下的 JS 文件使用 2 个空格
+indent_size = 2
+
+[tests/**.js]
+# tests 目录下的 JS 文件使用 2 个空格
+indent_size = 2
+
+[docs/**.md]
+# docs 目录下的 Markdown 文件
+max_line_length = 120
+
+# 特定文件设置
+[package.json]
+# package.json 使用 2 个空格缩进
+indent_size = 2
+
+[tsconfig.json]
+# tsconfig.json 使用 2 个空格缩进
+indent_size = 2
+
+[.babelrc]
+# .babelrc 配置文件
+indent_size = 2
+
+[webpack.config.js]
+# Webpack 配置文件使用 2 个空格
+indent_size = 2
+
+[*.min.js]
+# 压缩的 JS 文件不进行格式化
+indent_style = ignore
+
+trim_trailing_whitespace = false
+
+[*.min.css]
+# 压缩的 CSS 文件不进行格式化
+indent_style = ignore
+
+trim_trailing_whitespace = false
+
+# 特定项目文件
+[*.test.js]
+# 测试文件使用 2 个空格
+indent_size = 2
+
+[*.spec.js]
+# 测试规范文件使用 2 个空格
+indent_size = 2
+
+# 忽略的文件类型（不应用任何规则）
+[*.{ico,png,jpg,jpeg,gif,webp,svg}]
+# 二进制文件和图像文件不应用格式化规则
+indent_style = ignore
+
+# 编辑器特定文件
+[.editorconfig]
+# EditorConfig 文件本身
+indent_size = 2
+
+[.gitignore]
+# .gitignore 文件不强制格式化
+insert_final_newline = false
+
+trim_trailing_whitespace = false
+
+[.npmignore]
+# .npmignore 文件
+insert_final_newline = false
+
+trim_trailing_whitespace = false
+
+[.dockerignore]
+# .dockerignore 文件
+insert_final_newline = false
+
+trim_trailing_whitespace = false
+
+# 构建和部署相关文件
+[Dockerfile*]
+# Dockerfile 使用制表符缩进
+indent_style = tab
+
+[*.dockerfile]
+# Dockerfile 变体
+indent_style = tab
+
+[Jenkinsfile*]
+# Jenkins 配置文件使用制表符
+indent_style = tab
+
+# 配置文件
+[*.conf]
+# 配置文件使用 2 个空格
+indent_size = 2
+
+[*.config]
+# 配置文件使用 2 个空格
+indent_size = 2
+
+[*.ini]
+# 配置文件使用制表符
+indent_style = tab
+
+# 环境文件（不推荐格式化，但提供选项）
+[.env*]
+# 环境变量文件不强制格式化
+insert_final_newline = false
+
+trim_trailing_whitespace = false
+
+# 备份和临时文件
+[*.backup]
+[*.bak]
+[*.tmp]
+[*.temp]
+[*~]
+# 临时文件不应用格式化规则
+indent_style = ignore
+
+# 日志文件
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+# 项目根目录特定文件
+[/README*]
+[/LICENSE*]
+[/CHANGELOG*]
+[/CONTRIBUTING*]
+# 项目文档允许长行
+max_line_length = 1000
+
+# 特定于操作系统的文件
+[#*\]
+# Linux/Unix 隐藏文件
+indent_size = 2
+
+[.{DS_Store,ds_store}]
+# macOS 系统文件
+indent_style = ignore
+
+# 版本控制文件
+[.git/**]
+# Git 目录文件不应用格式化
+indent_style = ignore
+
+# 依赖目录
+[node_modules/**]
+[lib/**]
+[vendor/**]
+[bower_components/**]
+# 依赖包不应用格式化规则
+indent_style = ignore
+
+# 构建输出目录
+[dist/**]
+[build/**]
+[output/**]
+[release/**]
+# 构建输出不应用格式化规则
+indent_style = ignore
+
+# 覆盖率报告
+[coverage/**]
+# 覆盖率报告不应用格式化规则
+indent_style = ignore
+
+# 测试结果
+[test-results/**]
+[playwright-report/**]
+# 测试报告不应用格式化规则
+indent_style = ignore
+
+# 编辑器项目文件
+[*.{iml,project,classpath,launch}]
+# IDE 项目文件
+indent_size = 2
+
+# 包管理器文件
+[package-lock.json]
+[yarn.lock]
+[pnpm-lock.yaml]
+[bun.lockb]
+# 锁定文件不强制格式化以保持一致性
+trim_trailing_whitespace = false
+
+# 代码质量工具配置
+[.eslintrc*]
+[.stylelintrc*]
+[.prettierrc*]
+[.babelrc*]
+[.lintstagedrc*]
+[.commitlintrc*]
+# 代码质量工具配置使用 2 个空格
+indent_size = 2
+
+# CI/CD 配置文件
+[.github/**/*.yml]
+[.github/**/*.yaml]
+[.gitlab-ci.yml]
+[.travis.yml]
+[appveyor.yml]
+[azure-pipelines.yml]
+# CI/CD 配置文件使用 2 个空格
+indent_size = 2
+
+# 文档文件
+[docs/**/*.md]
+[docs/**/*.txt]
+# 文档文件允许长行
+max_line_length = 120
+
+# 示例和模板文件
+[examples/**]
+[samples/**]
+[templates/**]
+# 示例文件使用 2 个空格
+indent_size = 2
+
+# 国际化文件
+[locales/**]
+[i18n/**]
+[l10n/**]
+# 国际化文件使用 2 个空格
+indent_size = 2

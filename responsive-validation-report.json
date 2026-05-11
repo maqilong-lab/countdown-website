@@ -1,0 +1,139 @@
+{
+  "timestamp": "2026-05-11T02:32:51.860Z",
+  "filePath": "responsive.css",
+  "summary": {
+    "totalMediaQueries": 9,
+    "breakpoints": {
+      "mobile": 2,
+      "tablet": 1,
+      "desktop": 1,
+      "largeDesktop": 1,
+      "landscape": 0,
+      "darkMode": 1,
+      "highContrast": 1,
+      "reducedMotion": 1,
+      "print": 1
+    }
+  },
+  "mediaQueries": [
+    {
+      "type": "mobile",
+      "query": "@media (max-width: 767px) {"
+    },
+    {
+      "type": "tablet",
+      "query": "@media (min-width: 768px) and (max-width: 1024px) {"
+    },
+    {
+      "type": "desktop",
+      "query": "@media (min-width: 1025px) {"
+    },
+    {
+      "type": "large-desktop",
+      "query": "@media (min-width: 1440px) {"
+    },
+    {
+      "type": "mobile",
+      "query": "@media (max-width: 767px) and (orientation: landscape) {"
+    },
+    {
+      "type": "dark-mode",
+      "query": "@media (prefers-color-scheme: dark) {"
+    },
+    {
+      "type": "high-contrast",
+      "query": "@media (prefers-contrast: high) {"
+    },
+    {
+      "type": "reduced-motion",
+      "query": "@media (prefers-reduced-motion: reduce) {"
+    },
+    {
+      "type": "print",
+      "query": "@media print {"
+    }
+  ],
+  "validations": {
+    "gridLayout": {
+      "name": "网格布局",
+      "passed": 4,
+      "total": 4,
+      "details": [
+        {
+          "description": "单列布局",
+          "found": true
+        },
+        {
+          "description": "双列布局",
+          "found": true
+        },
+        {
+          "description": "三列布局",
+          "found": true
+        },
+        {
+          "description": "四列布局",
+          "found": true
+        }
+      ]
+    },
+    "flexLayout": {
+      "name": "弹性布局",
+      "passed": 2,
+      "total": 3,
+      "details": [
+        {
+          "description": "垂直布局",
+          "found": true
+        },
+        {
+          "description": "居中对齐",
+          "found": true
+        },
+        {
+          "description": "项目居中",
+          "found": false
+        }
+      ]
+    },
+    "spacing": {
+      "name": "间距系统",
+      "passed": 3,
+      "total": 3,
+      "details": [
+        {
+          "description": "CSS变量间距",
+          "found": true
+        },
+        {
+          "description": "内边距定义",
+          "found": true
+        },
+        {
+          "description": "网格间距",
+          "found": true
+        }
+      ]
+    },
+    "responsive": {
+      "name": "响应式特性",
+      "passed": 3,
+      "total": 3,
+      "details": [
+        {
+          "description": "最大宽度限制",
+          "found": true
+        },
+        {
+          "description": "宽度定义",
+          "found": true
+        },
+        {
+          "description": "字体大小适配",
+          "found": true
+        }
+      ]
+    }
+  },
+  "score": 97
+}

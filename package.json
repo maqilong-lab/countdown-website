@@ -1,0 +1,88 @@
+{
+  "name": "countdown-website",
+  "version": "1.0.0",
+  "description": "一个简洁优雅的倒数日网站，帮助您记录和追踪重要的日子",
+  "keywords": [
+    "countdown",
+    "timer",
+    "date",
+    "events",
+    "responsive",
+    "vanilla-js",
+    "web-app"
+  ],
+  "homepage": "https://github.com/your-username/countdown-website#readme",
+  "bugs": {
+    "url": "https://github.com/your-username/countdown-website/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/countdown-website.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://github.com/your-username"
+  },
+  "main": "index.html",
+  "scripts": {
+    "start": "serve . -p 8000",
+    "dev": "live-server --port=8000 --host=localhost",
+    "serve": "python -m http.server 8000",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "jest --testPathPattern=tests/unit/ --verbose",
+    "test:integration": "jest --testPathPattern=tests/integration/ --verbose",
+    "test:e2e": "playwright test",
+    "test:coverage": "jest --coverage --testPathPattern=tests/unit/ --testPathPattern=tests/integration/",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+    "lint:html": "htmlhint index.html",
+    "lint:css": "stylelint css/**/*.css",
+    "lint:js": "eslint js/**/*.js",
+    "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,json,md}\"",
+    "build": "npm run format && npm run lint",
+    "prepublishOnly": "npm test",
+    "predeploy": "npm run build",
+    "deploy": "echo \"Add your deployment script here\"",
+    "clean": "rimraf dist coverage .nyc_output",
+    "validate": "npm run lint && npm test",
+    "echo \"Error: no test specified\" && exit 1": "echo \"Use npm run test:unit or npm run test:integration instead\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-html": "^7.1.0",
+    "htmlhint": "^1.1.4",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "live-server": "^1.2.2",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5",
+    "serve": "^14.2.1",
+    "stylelint": "^16.8.0",
+    "stylelint-config-standard": "^34.0.0",
+    "jsdom": "^29.1.1"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.0"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "directories": {
+    "doc": "docs"
+  },
+  "type": "commonjs",
+  "publishConfig": {
+    "access": "public"
+  }
+}

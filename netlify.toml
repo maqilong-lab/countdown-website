@@ -1,0 +1,247 @@
+# Netlify 配置文件
+# 用于配置倒数日网站在 Netlify 上的部署设置
+
+[build]
+  # 发布目录 - 静态文件所在的目录
+  publish = "."
+
+  # 构建命令 - 静态网站通常不需要构建
+  command = "echo \"Deploying static site\""
+
+  # 基础目录（可选）- 如果项目在子目录中
+  # base = ""
+
+# 构建环境变量
+[build.environment]
+  # 构建环境设置
+  NODE_ENV = "production"
+
+  # 可选：指定 Node.js 版本
+  NODE_VERSION = "18"
+
+  # 可选：指定 NPM 版本
+  NPM_VERSION = "9"
+
+# 开发服务器设置（可选）
+[dev]
+  # 开发服务器端口
+  port = 8888
+
+  # 开发服务器命令
+  command = "live-server --port=8888"
+
+  # 自动启动浏览器
+  autoLaunch = true
+
+  # 框架预设
+  framework = "#static"
+
+# 部署设置
+[deploy]
+  # 默认部署消息
+  message = "Deploy from Netlify"
+
+  # 部署超时（秒）
+  timeout = 180
+
+# 重定向规则
+[[redirects]]
+  # 单页应用路由 - 将所有路由重定向到 index.html
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# 自定义重定向
+[[redirects]]
+  # 主页重定向
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  # 旧页面重定向
+  from = "/old-countdown"
+  to = "/"
+  status = 301
+  force = true
+
+# 自定义头部设置
+[[headers]]
+  # 全局头部设置
+  for = "/*"
+  [headers.values]
+    # 安全头部
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+    # 内容安全策略（可选，根据需要启用）
+    # Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https:;"
+
+# 静态资源缓存设置
+[[headers]]
+  # 图片文件缓存
+  for = "/*.(jpg|jpeg|gif|png|ico|svg|webp)"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  # CSS 和 JavaScript 文件缓存
+  for = "/*.(css|js)"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  # 字体文件缓存
+  for = "/*.(woff|woff2|ttf|eot)"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  # HTML 文件缓存（较短时间）
+  for = "/*.(html|htm)"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# 插件配置
+[[plugins]]
+  package = "netlify-plugin-submit-sitemap"
+  [plugins.inputs]
+    # 可选：站点地图提交插件配置
+    baseUrl = "https://your-site.netlify.app"
+    sitemapPath = "/sitemap.xml"
+    providers = ["google", "bing", "yandex"]
+
+# 特定分支的部署设置
+[context.production]
+  # 生产环境部署设置
+  environment = { ENVIRONMENT = "production" }
+  publish = "."
+  command = "echo \"Deploying to production\""
+
+[context.deploy-preview]
+  # 部署预览设置
+  environment = { ENVIRONMENT = "preview" }
+  publish = "."
+  command = "echo \"Deploying preview\""
+
+[context.branch-deploy]
+  # 分支部署设置
+  environment = { ENVIRONMENT = "development" }
+  publish = "."
+  command = "echo \"Deploying branch\""
+
+# 特定分支配置（可选）
+[context.main]
+  # 主分支（main/master）特殊配置
+  publish = "."
+  command = "echo \"Deploying main branch\""
+
+[context.staging]
+  # 如果存在 staging 分支
+  environment = { ENVIRONMENT = "staging" }
+  publish = "."
+  command = "echo \"Deploying staging\""
+
+# 部署通知设置
+[template]
+  # 部署通知模板
+  incoming-hook-url = "https://api.netlify.com/hooks"
+
+# 表单处理设置（如果网站有表单）
+[forms]
+  # 表单处理配置
+  [forms.contact]
+    name = "contact"
+    notification = "./success.html"
+
+  [forms.newsletter]
+    name = "newsletter"
+    notification = "./subscribed.html"
+
+# 函数设置（如果使用 Netlify Functions）
+[functions]
+  # 函数目录
+  directory = "functions/"
+
+  # 外部模块白名单
+  external_node_modules = ["axios"]
+
+  # Node.js 版本
+  node_bundler = "esbuild"
+
+# Edge Functions 设置
+[edge_functions]
+  # Edge Functions 目录
+  directory = "edge-functions/"
+
+# Large Media 设置（如果使用 Netlify Large Media）
+[large_media]
+  # 启用 Large Media
+  enabled = false
+
+# 构建钩子设置
+[[build.processing]]
+  [build.processing.css]
+    bundle = false
+    minify = true
+
+  [build.processing.js]
+    bundle = false
+    minify = true
+
+  [build.processing.html]
+    pretty_urls = true
+
+  [build.processing.images]
+    compress = true
+
+# 部署消息模板
+[template.environment]
+  # 环境变量占位符
+  SITE_NAME = "倒数日网站"
+  SITE_DESCRIPTION = "记录重要日子的倒数日网站"
+  CONTACT_EMAIL = "your-email@example.com"
+
+# 自定义构建步骤（可选）
+[[build.pre_process]]
+  command = "echo \"Pre-processing step\""
+
+[[build.post_process]]
+  command = "echo \"Post-processing step\""
+
+# 高级设置
+[advanced]
+  # 构建缓存设置
+  [[advanced.cache]]
+    path = "node_modules"
+
+  [[advanced.cache]]
+    path = "dist"
+
+  # 自定义构建阶段
+  [[advanced.build_phases]]
+    name = "setup"
+    command = "npm install"
+
+  [[advanced.build_phases]]
+    name = "build"
+    command = "echo \"Static site ready\""
+
+  [[advanced.build_phases]]
+    name = "deploy"
+    command = "echo \"Deploying...\""
+
+# 监控和日志设置
+[monitoring]
+  # 错误跟踪
+  [[monitoring.plugins]]
+    package = "netlify-plugin-error-tracking"
+
+  # 性能监控
+  [[monitoring.plugins]]
+    package = "netlify-plugin-performance-monitoring"

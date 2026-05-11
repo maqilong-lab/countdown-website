@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI交互模块测试</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 12px;
+        }
+        .test-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .test-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .test-btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        .test-btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        .test-btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+        .test-btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .test-output {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .test-result {
+            padding: 8px 12px;
+            margin: 4px 0;
+            border-radius: 4px;
+            border-left: 4px solid;
+        }
+        .test-result.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        .test-result.error {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        .test-result.info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+        .test-result.warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+        .test-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .status-passed {
+            background: #28a745;
+            color: white;
+        }
+        .status-failed {
+            background: #dc3545;
+            color: white;
+        }
+        .status-running {
+            background: #ffc107;
+            color: black;
+        }
+        .test-summary {
+            background: var(--surface-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .mock-data {
+            background: #f1f3f4;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+            font-family: monospace;
+            font-size: 11px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 UI交互模块测试控制台</h1>
+
+        <!-- 测试概览 -->
+        <div class="test-summary">
+            <h2>📊 测试概览</h2>
+            <div class="summary-item">
+                <span>总测试项目:</span>
+                <span id="totalTests">0</span>
+            </div>
+            <div class="summary-item">
+                <span>已通过:</span>
+                <span id="passedTests">0</span>
+            </div>
+            <div class="summary-item">
+                <span>失败:</span>
+                <span id="failedTests">0</span>
+            </div>
+            <div class="summary-item">
+                <span>通过率:</span>
+                <span id="passRate">0%</span>
+            </div>
+        </div>
+
+        <!-- 测试控制 -->
+        <div class="test-section">
+            <h2>🎮 测试控制</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="runAllTests()">运行所有测试</button>
+                <button class="test-btn test-btn-secondary" onclick="clearResults()">清空结果</button>
+                <button class="test-btn test-btn-success" onclick="loadTestData()">加载测试数据</button>
+                <button class="test-btn test-btn-warning" onclick="resetApp()">重置应用</button>
+            </div>
+        </div>
+
+        <!-- 模态框测试 -->
+        <div class="test-section">
+            <h2>📱 模态框测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testModalOpenClose()">测试模态框开/关</button>
+                <button class="test-btn test-btn-secondary" onclick="testAddModal()">测试添加模态框</button>
+                <button class="test-btn test-btn-success" onclick="testEditModal()">测试编辑模态框</button>
+                <button class="test-btn test-btn-warning" onclick="testDeleteModal()">测试删除模态框</button>
+            </div>
+            <div class="test-output" id="modalTestOutput"></div>
+        </div>
+
+        <!-- 事件卡片测试 -->
+        <div class="test-section">
+            <h2>🎴 事件卡片测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testEventCardGeneration()">测试卡片生成</button>
+                <button class="test-btn test-btn-secondary" onclick="testExpiredEventCard()">测试过期事件卡片</button>
+                <button class="test-btn test-btn-success" onclick="testEventCardActions()">测试卡片操作</button>
+            </div>
+            <div class="test-output" id="cardTestOutput"></div>
+        </div>
+
+        <!-- 事件列表测试 -->
+        <div class="test-section">
+            <h2>📋 事件列表测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testEmptyState()">测试空状态</button>
+                <button class="test-btn test-btn-secondary" onclick="testEventListRendering()">测试列表渲染</button>
+                <button class="test-btn test-btn-success" onclick="testEventSorting()">测试事件排序</button>
+            </div>
+            <div class="test-output" id="listTestOutput"></div>
+        </div>
+
+        <!-- 筛选功能测试 -->
+        <div class="test-section">
+            <h2>🔍 筛选功能测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testCategoryFiltering()">测试分类筛选</button>
+                <button class="test-btn test-btn-secondary" onclick="testFilterButtons()">测试筛选按钮</button>
+                <button class="test-btn test-btn-success" onclick="testAllFilter()">测试"全部"筛选</button>
+            </div>
+            <div class="test-output" id="filterTestOutput"></div>
+        </div>
+
+        <!-- 表单功能测试 -->
+        <div class="test-section">
+            <h2>📝 表单功能测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testFormValidation()">测试表单验证</button>
+                <button class="test-btn test-btn-secondary" onclick="testFormSubmission()">测试表单提交</button>
+                <button class="test-btn test-btn-success" onclick="testFormCancel()">测试取消操作</button>
+            </div>
+            <div class="test-output" id="formTestOutput"></div>
+        </div>
+
+        <!-- 交互功能测试 -->
+        <div class="test-section">
+            <h2>⚡ 交互功能测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testEditFunctionality()">测试编辑功能</button>
+                <button class="test-btn test-btn-secondary" onclick="testDeleteFunctionality()">测试删除功能</button>
+                <button class="test-btn test-btn-success" onclick="testEventDelegation()">测试事件委托</button>
+            </div>
+            <div class="test-output" id="interactionTestOutput"></div>
+        </div>
+
+        <!-- 倒计时更新测试 -->
+        <div class="test-section">
+            <h2>⏰ 倒计时更新测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testCountdownUpdate()">测试倒计时更新</button>
+                <button class="test-btn test-btn-secondary" onclick="testRealTimeUpdate()">测试实时更新</button>
+            </div>
+            <div class="test-output" id="countdownTestOutput"></div>
+        </div>
+
+        <!-- 完整流程测试 -->
+        <div class="test-section">
+            <h2>🔄 完整流程测试</h2>
+            <div class="test-controls">
+                <button class="test-btn test-btn-primary" onclick="testCompleteWorkflow()">测试完整用户流程</button>
+                <button class="test-btn test-btn-secondary" onclick="testErrorHandling()">测试错误处理</button>
+            </div>
+            <div class="test-output" id="workflowTestOutput"></div>
+        </div>
+    </div>
+
+    <!-- 包含原始页面结构 -->
+    <div class="container" style="display: none;">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>⏰ 倒数日</h1>
+                    <p class="subtitle">记录每一个重要时刻</p>
+                </div>
+                <nav class="nav">
+                    <button class="btn btn-primary" id="addEventBtn">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">添加事件</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="filter-section">
+                <div class="filter-container">
+                    <h2 class="filter-title">📂 分类筛选</h2>
+                    <div class="filter-buttons" id="categoryFilter">
+                        <button class="filter-btn active" data-category="all">
+                            <span class="filter-icon">🎯</span>
+                            全部
+                        </button>
+                        <button class="filter-btn" data-category="birthday">
+                            <span class="filter-icon">🎂</span>
+                            生日
+                        </button>
+                        <button class="filter-btn" data-category="anniversary">
+                            <span class="filter-icon">💕</span>
+                            纪念日
+                        </button>
+                        <button class="filter-btn" data-category="holiday">
+                            <span class="filter-icon">🎉</span>
+                            节日
+                        </button>
+                        <button class="filter-btn" data-category="work">
+                            <span class="filter-icon">💼</span>
+                            工作
+                        </button>
+                        <button class="filter-btn" data-category="personal">
+                            <span class="filter-icon">⭐</span>
+                            个人
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="events-section">
+                <div class="events-header">
+                    <h2 class="events-title">📅 我的倒数日</h2>
+                    <div class="events-count" id="eventsCount">
+                        共 <span id="countNumber">0</span> 个事件
+                    </div>
+                </div>
+
+                <div class="events-container" id="eventsContainer">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-illustration">📝</div>
+                        <h3 class="empty-title">还没有倒数日事件</h3>
+                        <p class="empty-description">点击上方按钮添加你的第一个重要日子吧！</p>
+                        <button class="btn btn-primary btn-lg" id="addEventEmptyBtn">
+                            <span class="btn-icon">➕</span>
+                            添加第一个事件
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2026 倒数日网站. 用心记录每一个重要时刻.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="eventModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">➕ 添加新事件</h3>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+
+            <form class="modal-form" id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle" class="form-label">
+                        <span class="label-icon">📝</span>
+                        事件名称 <span class="required">*</span>
+                    </label>
+                    <input type="text"
+                           id="eventTitle"
+                           name="title"
+                           class="form-input"
+                           placeholder="例如：女朋友生日、项目截止日期..."
+                           required
+                           maxlength="50">
+                    <div class="input-hint">给你的事件起个有意义的名字</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate" class="form-label">
+                        <span class="label-icon">📅</span>
+                        目标日期 <span class="required">*</span>
+                    </label>
+                    <input type="date"
+                           id="eventDate"
+                           name="date"
+                           class="form-input"
+                           required>
+                    <div class="input-hint">选择你想要倒数的重要日子</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCategory" class="form-label">
+                        <span class="label-icon">🏷️</span>
+                        事件分类 <span class="required">*</span>
+                    </label>
+                    <select id="eventCategory"
+                            name="category"
+                            class="form-select"
+                            required>
+                        <option value="">请选择分类</option>
+                        <option value="birthday">🎂 生日</option>
+                        <option value="anniversary">💕 纪念日</option>
+                        <option value="holiday">🎉 节日</option>
+                        <option value="work">💼 工作</option>
+                        <option value="personal">⭐ 个人</option>
+                    </select>
+                    <div class="input-hint">选择最符合事件性质的类别</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription" class="form-label">
+                        <span class="label-icon">📄</span>
+                        事件描述
+                    </label>
+                    <textarea id="eventDescription"
+                              name="description"
+                              class="form-textarea"
+                              placeholder="简单描述一下这个事件..."
+                              maxlength="200"
+                              rows="3"></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span>/200
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="cancelBtn">
+                        取消
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="saveBtn">
+                        <span class="btn-icon">💾</span>
+                        保存事件
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-content-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">⚠️ 确认删除</h3>
+                <button class="modal-close" id="deleteModalCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="delete-message">确定要删除这个倒数日事件吗？删除后无法恢复。</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="deleteCancelBtn">
+                    取消
+                </button>
+                <button type="button"
+                        class="btn btn-danger"
+                        id="deleteConfirmBtn">
+                    <span class="btn-icon">🗑️</span>
+                    删除
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+    <script src="js/test-ui-interactions.js"></script>
+</body>
+</html>

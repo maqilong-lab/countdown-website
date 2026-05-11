@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node *)",
+      "Bash(start *)",
+      "Bash(python3 *)",
+      "Skill(browse)",
+      "Bash(./run-ui-tests.js *)",
+      "Bash(open *)",
+      "Bash(grep -E '\\\\.\\(md|json|toml|sh\\)$|LICENSE|^\\\\.')",
+      "Bash(chmod +x deploy.sh)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

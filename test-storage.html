@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Module Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 3px;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .test-data {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Storage Module Test Suite</h1>
+    <p>测试数据存储管理模块的所有功能</p>
+
+    <div class="test-section">
+        <h2>1. 初始化测试</h2>
+        <button onclick="runInitTest()">运行初始化测试</button>
+        <div id="initResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. 基本功能测试</h2>
+        <button onclick="runBasicTests()">运行基本功能测试</button>
+        <div id="basicResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. CRUD操作测试</h2>
+        <button onclick="runCRUDTests()">运行CRUD测试</button>
+        <div id="crudResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. 筛选和搜索测试</h2>
+        <button onclick="runFilterTests()">运行筛选测试</button>
+        <div id="filterResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. 数据持久化测试</h2>
+        <button onclick="runPersistenceTest()">运行持久化测试</button>
+        <div id="persistenceResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>6. 错误处理测试</h2>
+        <button onclick="runErrorTests()">运行错误处理测试</button>
+        <div id="errorResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>7. 性能测试</h2>
+        <button onclick="runPerformanceTests()">运行性能测试</button>
+        <div id="performanceResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>测试数据</h2>
+        <div class="test-data" id="testData"></div>
+    </div>
+
+    <script src="./js/storage.js"></script>
+    <script>
+        // 测试数据
+        const testEvent = {
+            title: '测试生日',
+            description: '这是一个测试生日事件',
+            date: '2024-12-25',
+            category: 'birthday'
+        };
+
+        const testEvent2 = {
+            title: '工作截止日期',
+            description: '项目交付',
+            date: '2024-11-30',
+            category: 'work'
+        };
+
+        const testEvent3 = {
+            title: '假期开始',
+            description: '年假开始',
+            date: '2024-12-20',
+            category: 'holiday'
+        };
+
+        function logResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.textContent = message;
+            container.appendChild(div);
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        function runInitTest() {
+            clearResults('initResult');
+            logResult('initResult', '开始初始化测试...', 'warning');
+
+            try {
+                // 测试StorageManager实例化
+                const manager = new StorageManager();
+                logResult('initResult', '✓ StorageManager实例化成功', 'success');
+
+                // 测试初始数据加载
+                const events = manager.getAllEvents();
+                logResult('initResult', `✓ 初始数据加载成功，共${events.length}个事件`, 'success');
+
+                // 显示当前存储统计
+                const stats = manager.getStorageStats();
+                logResult('initResult', `✓ 存储统计：${stats.totalEvents}个事件，${stats.storageSize}字节`, 'success');
+
+                updateTestData();
+            } catch (error) {
+                logResult('initResult', `✗ 初始化测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function runBasicTests() {
+            clearResults('basicResult');
+            logResult('basicResult', '开始基本功能测试...', 'warning');
+
+            try {
+                const manager = new StorageManager();
+
+                // 测试ID生成
+                const id1 = manager.generateId();
+                const id2 = manager.generateId();
+                if (id1 !== id2 && id1.length > 0) {
+                    logResult('basicResult', '✓ ID生成功能正常', 'success');
+                } else {
+                    logResult('basicResult', '✗ ID生成功能异常', 'error');
+                }
+
+                // 测试获取所有事件
+                const events = manager.getAllEvents();
+                logResult('basicResult', `✓ 获取所有事件功能正常，共${events.length}个事件`, 'success');
+
+                // 测试按分类筛选
+                const birthdayEvents = manager.getEventsByCategory('birthday');
+                logResult('basicResult', `✓ 按分类筛选功能正常，找到${birthdayEvents.length}个生日事件`, 'success');
+
+                // 测试搜索功能
+                const searchResults = manager.searchEvents('生日');
+                logResult('basicResult', `✓ 搜索功能正常，找到${searchResults.length}个匹配事件`, 'success');
+
+                updateTestData();
+            } catch (error) {
+                logResult('basicResult', `✗ 基本功能测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function runCRUDTests() {
+            clearResults('crudResult');
+            logResult('crudResult', '开始CRUD操作测试...', 'warning');
+
+            try {
+                const manager = new StorageManager();
+
+                // 测试添加事件
+                const newEvent = manager.addEvent(testEvent);
+                logResult('crudResult', '✓ 添加事件功能正常', 'success');
+
+                // 测试获取单个事件
+                const foundEvent = manager.getEventById(newEvent.id);
+                if (foundEvent && foundEvent.id === newEvent.id) {
+                    logResult('crudResult', '✓ 获取单个事件功能正常', 'success');
+                } else {
+                    logResult('crudResult', '✗ 获取单个事件功能异常', 'error');
+                }
+
+                // 测试更新事件
+                const updatedData = {
+                    title: '更新后的测试生日',
+                    description: '已更新的描述',
+                    date: '2025-01-01',
+                    category: 'birthday'
+                };
+                const updatedEvent = manager.updateEvent(newEvent.id, updatedData);
+                if (updatedEvent && updatedEvent.title === '更新后的测试生日') {
+                    logResult('crudResult', '✓ 更新事件功能正常', 'success');
+                } else {
+                    logResult('crudResult', '✗ 更新事件功能异常', 'error');
+                }
+
+                // 测试删除事件
+                const deleteResult = manager.deleteEvent(newEvent.id);
+                if (deleteResult) {
+                    logResult('crudResult', '✓ 删除事件功能正常', 'success');
+                } else {
+                    logResult('crudResult', '✗ 删除事件功能异常', 'error');
+                }
+
+                updateTestData();
+            } catch (error) {
+                logResult('crudResult', `✗ CRUD测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function runFilterTests() {
+            clearResults('filterResult');
+            logResult('filterResult', '开始筛选和搜索测试...', 'warning');
+
+            try {
+                const manager = new StorageManager();
+
+                // 添加测试数据
+                manager.addEvent(testEvent2);
+                manager.addEvent(testEvent3);
+
+                // 测试按分类筛选
+                const categories = ['birthday', 'work', 'holiday', 'anniversary', 'personal'];
+                let allPassed = true;
+
+                categories.forEach(category => {
+                    const events = manager.getEventsByCategory(category);
+                    logResult('filterResult', `分类'${category}': ${events.length}个事件`, 'success');
+                });
+
+                // 测试获取即将到期的事件
+                const upcoming = manager.getUpcomingEvents(3);
+                logResult('filterResult', `✓ 获取即将到期事件功能正常，找到${upcoming.length}个事件`, 'success');
+
+                // 测试搜索功能
+                const searchResults = manager.searchEvents('测试');
+                logResult('filterResult', `✓ 搜索功能正常，找到${searchResults.length}个匹配事件`, 'success');
+
+                updateTestData();
+            } catch (error) {
+                logResult('filterResult', `✗ 筛选测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function runPersistenceTest() {
+            clearResults('persistenceResult');
+            logResult('persistenceResult', '开始数据持久化测试...', 'warning');
+
+            try {
+                const manager = new StorageManager();
+
+                // 添加测试事件
+                const newEvent = manager.addEvent({
+                    title: '持久化测试事件',
+                    description: '测试数据持久化',
+                    date: '2024-12-31',
+                    category: 'personal'
+                });
+
+                logResult('persistenceResult', '✓ 测试事件已添加', 'success');
+
+                // 检查localStorage
+                const stored = localStorage.getItem('countdown_events');
+                if (stored) {
+                    const storedEvents = JSON.parse(stored);
+                    const foundStored = storedEvents.find(e => e.id === newEvent.id);
+                    if (foundStored) {
+                        logResult('persistenceResult', '✓ 数据已正确保存到localStorage', 'success');
+                    } else {
+                        logResult('persistenceResult', '✗ 数据未正确保存到localStorage', 'error');
+                    }
+                } else {
+                    logResult('persistenceResult', '✗ localStorage中未找到数据', 'error');
+                }
+
+                // 模拟页面刷新（重新创建实例）
+                const newManager = new StorageManager();
+                const reloadedEvent = newManager.getEventById(newEvent.id);
+                if (reloadedEvent) {
+                    logResult('persistenceResult', '✓ 页面刷新后数据仍然存在', 'success');
+                } else {
+                    logResult('persistenceResult', '✗ 页面刷新后数据丢失', 'error');
+                }
+
+                updateTestData();
+            } catch (error) {
+                logResult('persistenceResult', `✗ 持久化测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function runErrorTests() {
+            clearResults('errorResult');
+            logResult('errorResult', '开始错误处理测试...', 'warning');
+
+            try {
+                const manager = new StorageManager();
+
+                // 测试无效数据验证
+                const invalidTests = [
+                    { data: null, expected: '事件数据不能为空' },
+                    { data: { title: '', date: '2024-12-25', category: 'birthday' }, expected: '事件标题不能为空' },
+                    { data: { title: '测试', date: '', category: 'birthday' }, expected: '事件日期不能为空' },
+                    { data: { title: '测试', date: '2024-12-25', category: 'invalid' }, expected: '无效的事件分类' }
+                ];
+
+                invalidTests.forEach((test, index) => {
+                    try {
+                        manager.validateEventData(test.data);
+                        logResult('errorResult', `✗ 测试${index + 1}：应该抛出错误但没有抛出`, 'error');
+                    } catch (error) {
+                        if (error.message.includes(test.expected)) {
+                            logResult('errorResult', `✓ 测试${index + 1}：正确捕获错误 - ${test.expected}`, 'success');
+                        } else {
+                            logResult('errorResult', `✗ 测试${index + 1}：错误消息不匹配 - ${error.message}`, 'error');
+                        }
+                    }
+                });
+
+                // 测试更新不存在的事件
+                const updateResult = manager.updateEvent('non-existent-id', testEvent);
+                if (updateResult === null) {
+                    logResult('errorResult', '✓ 正确处理更新不存在的事件', 'success');
+                } else {
+                    logResult('errorResult', '✗ 更新不存在的事件应该返回null', 'error');
+                }
+
+                // 测试删除不存在的事件
+                const deleteResult = manager.deleteEvent('non-existent-id');
+                if (deleteResult === false) {
+                    logResult('errorResult', '✓ 正确处理删除不存在的事件', 'success');
+                } else {
+                    logResult('errorResult', '✗ 删除不存在的事件应该返回false', 'error');
+                }
+
+            } catch (error) {
+                logResult('errorResult', `✗ 错误处理测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function runPerformanceTests() {
+            clearResults('performanceResult');
+            logResult('performanceResult', '开始性能测试...', 'warning');
+
+            try {
+                const manager = new StorageManager();
+
+                // 测试大量数据的性能
+                const startTime = performance.now();
+
+                // 添加100个测试事件
+                for (let i = 0; i < 100; i++) {
+                    manager.addEvent({
+                        title: `性能测试事件${i}`,
+                        description: `这是性能测试事件${i}的描述`,
+                        date: `2024-${String(Math.floor(Math.random() * 12) + 1).padStart(2, '0')}-${String(Math.floor(Math.random() * 28) + 1).padStart(2, '0')}`,
+                        category: ['birthday', 'work', 'holiday'][Math.floor(Math.random() * 3)]
+                    });
+                }
+
+                const endTime = performance.now();
+                const duration = endTime - startTime;
+
+                if (duration < 1000) {
+                    logResult('performanceResult', `✓ 添加100个事件耗时${duration.toFixed(2)}ms，性能良好`, 'success');
+                } else {
+                    logResult('performanceResult', `⚠ 添加100个事件耗时${duration.toFixed(2)}ms，性能需要优化`, 'warning');
+                }
+
+                // 测试搜索性能
+                const searchStart = performance.now();
+                const searchResults = manager.searchEvents('性能测试');
+                const searchEnd = performance.now();
+                const searchDuration = searchEnd - searchStart;
+
+                logResult('performanceResult', `✓ 搜索${searchResults.length}个事件耗时${searchDuration.toFixed(2)}ms`, 'success');
+
+                updateTestData();
+            } catch (error) {
+                logResult('performanceResult', `✗ 性能测试失败：${error.message}`, 'error');
+            }
+        }
+
+        function updateTestData() {
+            const manager = new StorageManager();
+            const events = manager.getAllEvents();
+            const stats = manager.getStorageStats();
+
+            const testDataDiv = document.getElementById('testData');
+            testDataDiv.innerHTML = `
+                <strong>当前存储状态：</strong><br>
+                总事件数：${stats.totalEvents}<br>
+                存储大小：${stats.storageSize} 字节<br>
+                分类统计：${JSON.stringify(stats.categoryStats, null, 2)}<br>
+                <br>
+                <strong>事件列表：</strong><br>
+                ${JSON.stringify(events.slice(0, 5), null, 2)}${events.length > 5 ? '\n... (只显示前5个事件)' : ''}
+            `;
+        }
+
+        // 页面加载时自动运行初始化测试
+        window.addEventListener('load', () => {
+            runInitTest();
+        });
+    </script>
+</body>
+</html>

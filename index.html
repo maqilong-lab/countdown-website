@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="倒数日网站 - 记录和管理重要日子的倒数时间">
+    <meta name="keywords" content="倒数日,倒计时,纪念日,重要日子">
+    <meta name="author" content="Your Name">
+
+    <title>倒数日 - 记录每一个重要时刻</title>
+
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/responsive.css" as="style">
+
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⏰%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts (可选) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="container">
+
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>⏰ 倒数日</h1>
+                    <p class="subtitle">记录每一个重要时刻</p>
+                </div>
+                <nav class="nav">
+                    <button class="btn btn-primary" id="addEventBtn">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">添加事件</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main">
+            <!-- 分类筛选区域 -->
+            <section class="filter-section">
+                <div class="filter-container">
+                    <h2 class="filter-title">📂 分类筛选</h2>
+                    <div class="filter-buttons" id="categoryFilter">
+                        <button class="filter-btn active" data-category="all">
+                            <span class="filter-icon">🎯</span>
+                            全部
+                        </button>
+                        <button class="filter-btn" data-category="birthday">
+                            <span class="filter-icon">🎂</span>
+                            生日
+                        </button>
+                        <button class="filter-btn" data-category="anniversary">
+                            <span class="filter-icon">💕</span>
+                            纪念日
+                        </button>
+                        <button class="filter-btn" data-category="holiday">
+                            <span class="filter-icon">🎉</span>
+                            节日
+                        </button>
+                        <button class="filter-btn" data-category="work">
+                            <span class="filter-icon">💼</span>
+                            工作
+                        </button>
+                        <button class="filter-btn" data-category="personal">
+                            <span class="filter-icon">⭐</span>
+                            个人
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 事件容器 -->
+            <section class="events-section">
+                <div class="events-header">
+                    <h2 class="events-title">📅 我的倒数日</h2>
+                    <div class="events-count" id="eventsCount">
+                        共 <span id="countNumber">0</span> 个事件
+                    </div>
+                </div>
+
+                <!-- 事件列表容器 -->
+                <div class="events-container" id="eventsContainer">
+                    <!-- 空状态 -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-illustration">📝</div>
+                        <h3 class="empty-title">还没有倒数日事件</h3>
+                        <p class="empty-description">点击上方按钮添加你的第一个重要日子吧！</p>
+                        <button class="btn btn-primary btn-lg" id="addEventEmptyBtn">
+                            <span class="btn-icon">➕</span>
+                            添加第一个事件
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2026 倒数日网站. 用心记录每一个重要时刻.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 添加/编辑事件模态框 -->
+    <div class="modal" id="eventModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">➕ 添加新事件</h3>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+
+            <form class="modal-form" id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle" class="form-label">
+                        <span class="label-icon">📝</span>
+                        事件名称 <span class="required">*</span>
+                    </label>
+                    <input type="text"
+                           id="eventTitle"
+                           name="title"
+                           class="form-input"
+                           placeholder="例如：女朋友生日、项目截止日期..."
+                           required
+                           maxlength="50">
+                    <div class="input-hint">给你的事件起个有意义的名字</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate" class="form-label">
+                        <span class="label-icon">📅</span>
+                        目标日期 <span class="required">*</span>
+                    </label>
+                    <input type="date"
+                           id="eventDate"
+                           name="date"
+                           class="form-input"
+                           required>
+                    <div class="input-hint">选择你想要倒数的重要日子</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCategory" class="form-label">
+                        <span class="label-icon">🏷️</span>
+                        事件分类 <span class="required">*</span>
+                    </label>
+                    <select id="eventCategory"
+                            name="category"
+                            class="form-select"
+                            required>
+                        <option value="">请选择分类</option>
+                        <option value="birthday">🎂 生日</option>
+                        <option value="anniversary">💕 纪念日</option>
+                        <option value="holiday">🎉 节日</option>
+                        <option value="work">💼 工作</option>
+                        <option value="personal">⭐ 个人</option>
+                    </select>
+                    <div class="input-hint">选择最符合事件性质的类别</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription" class="form-label">
+                        <span class="label-icon">📄</span>
+                        事件描述
+                    </label>
+                    <textarea id="eventDescription"
+                              name="description"
+                              class="form-textarea"
+                              placeholder="简单描述一下这个事件..."
+                              maxlength="200"
+                              rows="3"></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span>/200
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="cancelBtn">
+                        取消
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="saveBtn">
+                        <span class="btn-icon">💾</span>
+                        保存事件
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-content-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">⚠️ 确认删除</h3>
+                <button class="modal-close" id="deleteModalCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="delete-message">确定要删除这个倒数日事件吗？删除后无法恢复。</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="deleteCancelBtn">
+                    取消
+                </button>
+                <button type="button"
+                        class="btn btn-danger"
+                        id="deleteConfirmBtn">
+                    <span class="btn-icon">🗑️</span>
+                    删除
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息提示框 -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/storage.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- 初始化脚本 -->
+    <script>
+        // 页面加载完成后初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('页面加载完成，开始初始化倒数日应用...');
+            if (window.CountdownApp) {
+                window.CountdownApp.init();
+            }
+        });
+    </script>
+</body>
+</html>
